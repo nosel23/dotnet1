@@ -1,0 +1,62 @@
+﻿<Window x:Class="KTHP.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:KTHP"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800"
+        WindowStartupLocation="CenterScreen"
+        Loaded="Window_Loaded">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="auto" MinWidth="121"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <Label Content="QUAN LY BENH NHAN" Grid.ColumnSpan="2" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <Label Content="Ma benh nhan" HorizontalAlignment="Left" Grid.Row="1" VerticalAlignment="Center" RenderTransformOrigin="-0.69,0.09" Width="100"/>
+        <TextBox x:Name="txtMaBN" Grid.Column="1" HorizontalAlignment="Left" Margin="10,0,0,0" Grid.Row="1" TextWrapping="Wrap" VerticalAlignment="Center" Width="120"/>
+
+        <Label Content="Ho ten" HorizontalAlignment="Left" Grid.Row="2" VerticalAlignment="Center" RenderTransformOrigin="-0.69,0.09" Width="100"/>
+        <TextBox x:Name="txtHoTen" Grid.Column="1" HorizontalAlignment="Left" Margin="10,0,0,0" Grid.Row="2" TextWrapping="Wrap" VerticalAlignment="Center" Width="201"/>
+
+        <Label Content="Dia chi" HorizontalAlignment="Left" Grid.Row="3" VerticalAlignment="Center" RenderTransformOrigin="-0.69,0.09" Width="100"/>
+        <TextBox x:Name="txtDiaChi" Grid.Column="1" HorizontalAlignment="Left" Margin="10,0,0,0" Grid.Row="3" TextWrapping="Wrap" VerticalAlignment="Center" Width="185"/>
+
+        <Label Content="So ngay nam vien" HorizontalAlignment="Left" Grid.Row="4" VerticalAlignment="Center" RenderTransformOrigin="-0.69,0.09" Width="122"/>
+        <TextBox x:Name="txtSoNgay" Grid.Column="1" HorizontalAlignment="Left" Margin="10,0,0,0" Grid.Row="4" TextWrapping="Wrap" VerticalAlignment="Center" Width="60"/>
+
+        <Label Content="Khoa kham" HorizontalAlignment="Left" Grid.Row="5" VerticalAlignment="Center" RenderTransformOrigin="-0.69,0.09" Width="100"/>
+        <ComboBox x:Name="cboKhoa" Grid.Column="1" HorizontalAlignment="Left" Margin="10,0,0,0" Grid.Row="5" VerticalAlignment="Center" Width="120"/>
+
+        <DataGrid GridLinesVisibility="Horizontal" Margin="10" x:Name="dgvHienThi" Grid.ColumnSpan="2" Grid.Row="6" AutoGenerateColumns="False" ColumnWidth="*">
+            <DataGrid.Columns>
+                <DataGridTextColumn Binding="{Binding Mabn}" Header="Ma benh nhan"/>
+                <DataGridTextColumn Binding="{Binding Hoten}" Header="Ho ten"/>
+                <DataGridTextColumn Binding="{Binding Makhoa}" Header="Ma khoa"/>
+                <DataGridTextColumn Binding="{Binding Diachi}" Header="Dia chi"/>
+                <DataGridTextColumn Binding="{Binding SongayNv}" Header="So ngay nam vien"/>
+                <DataGridTextColumn Binding="{Binding Vienphi, StringFormat=N0}" CellStyle="{StaticResource thanhTienStyle}" Header="Vien phi"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="7" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Button Template="{StaticResource btnTemp}" x:Name="btnThem" Margin="10" Width="70" Height="30" Content="Them" Click="btnThem_Click"/>
+            <Button Template="{StaticResource btnTemp}" x:Name="btnSua" Margin="10" Width="70" Height="30" Content="Sua" Click="btnSua_Click"/>
+            <Button Template="{StaticResource btnTemp}" x:Name="btnXoa" Margin="10" Width="70" Height="30" Content="Xoa" Click="btnXoa_Click"/>
+            <Button Template="{StaticResource btnTemp}" x:Name="btnThongKe" Margin="10" Width="70" Height="30" Content="Thong ke" Click="btnThongKe_Click"/>
+        </StackPanel>
+
+    </Grid>
+</Window>
